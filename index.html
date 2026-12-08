@@ -118,6 +118,9 @@ body.ed #wnRo{display:none}body:not(.ed) #wnote{display:none}
 .wk td.c .tag{display:inline-block;margin-bottom:2px;font-size:11px}
 .wk td.c.rep{background:var(--yel);color:var(--yelink)}
 .wk td.c.abs{background:var(--grey)}
+.wk td.c.am{background:var(--am);color:#2b2300}
+.wk td.c.cpz{background:color-mix(in srgb,var(--cp) 30%,var(--bg))}
+.wk td.c.rcz{background:color-mix(in srgb,var(--rc) 30%,var(--bg))}
 .wk td.c.empty{color:var(--mute);font-size:22px}
 .wk td.c.warn{box-shadow:inset 0 0 0 2px var(--red)}
 .wk td.tot{font-weight:700;white-space:nowrap}
@@ -194,7 +197,7 @@ body:not(.owner) .own{display:none}
     <div>
       <div class="cal"><div class="dow"><div>Sem.</div><div>lun.</div><div>mar.</div><div>mer.</div><div>jeu.</div><div>ven.</div><div>sam.</div><div>dim.</div></div><div class="grid" id="grid"></div></div>
       <div class="legend"><span><i style="background:var(--cp)"></i>Congés payés</span><span><i style="background:var(--rc)"></i>Récupération</span><span><i style="background:var(--am)"></i>Arrêt maladie</span><span><i style="background:var(--in)"></i>Indisponible</span><span><i style="background:color-mix(in srgb,var(--ban) 14%,var(--bg));box-shadow:inset 0 0 0 2px var(--ban)"></i>Congés interdits</span><span><i style="background:var(--fer);border:1px solid var(--line)"></i>Férié (Moselle)</span><span class="own"><i style="box-shadow:inset 0 0 0 2px var(--red)"></i>3 absents ou plus</span><span class="own">Pointillés : en attente</span></div>
-      <p class="hint" style="margin-top:6px">Mis à jour le 08/12/2026 à 12:26.</p>
+      <p class="hint" style="margin-top:6px">Mis à jour le 08/12/2026 à 12:33.</p>
       <p class="hint" id="calHint" style="margin-top:6px"></p>
       <a class="btn own" id="waConges" href="https://wa.me/" target="_blank" rel="noopener" style="margin-top:10px;background:#1fa855;border-color:#1fa855;color:#fff;font-weight:700">Partager les congés acceptés du mois sur WhatsApp</a>
     </div>
@@ -306,7 +309,7 @@ body:not(.owner) .own{display:none}
     <button type="submit" class="pri">Valider</button></div>
 </form></dialog>
 </div>
-<script type="application/json" id="data">{"rev": 4, "wa": [{"n": "Mathieu", "num": "07 50 95 59 61"}, {"n": "Baya", "num": "06 18 57 33 14"}], "nid": 12, "saved": "2026-12-08T10:57:05.974Z", "emps": [{"id": "e1", "name": "Mélissa", "c": 2100}, {"id": "e2", "name": "Ivana", "c": null}, {"id": "e3", "name": "Léo", "c": 2100}, {"id": "e4", "name": "Valerie", "c": 2100}, {"id": "e5", "name": "Camille", "c": 2100}, {"id": "e6", "name": "Diana", "c": 2100}, {"id": "e7", "name": "Cidem", "c": 2100}, {"id": "e8", "name": "Fatou", "c": 2100}, {"id": "e9", "name": "Rasho", "c": 2100}, {"id": "e10", "name": "Christine", "c": 900}, {"id": "e11", "name": "Baya", "c": null}], "sh": {"2026-12-10|e11": {"t": "A", "n": "CP"}, "2026-12-11|e11": {"t": "A", "n": "CP"}, "2026-12-12|e11": {"t": "A", "n": "CP"}, "2026-12-13|e11": {"t": "A", "n": "CP"}}, "cm": {}}</script>
+<script type="application/json" id="data">{"rev": 6, "wa": [{"n": "Mathieu", "num": "07 50 95 59 61"}, {"n": "Baya", "num": "06 18 57 33 14"}], "nid": 12, "saved": "2026-12-08T11:31:47.919Z", "emps": [{"id": "e1", "name": "Mélissa", "c": 2100}, {"id": "e2", "name": "Ivana", "c": null}, {"id": "e3", "name": "Léo", "c": 2100}, {"id": "e4", "name": "Valerie", "c": 2100}, {"id": "e5", "name": "Camille", "c": 2100}, {"id": "e6", "name": "Diana", "c": 2100}, {"id": "e7", "name": "Cidem", "c": 2100}, {"id": "e8", "name": "Fatou", "c": 2100}, {"id": "e9", "name": "Rasho", "c": 2100}, {"id": "e10", "name": "Christine", "c": 900}, {"id": "e11", "name": "Baya", "c": null}], "sh": {"2026-12-10|e11": {"t": "A", "n": "CP"}, "2026-12-11|e11": {"t": "A", "n": "CP"}, "2026-12-12|e11": {"t": "A", "n": "CP"}, "2026-12-13|e11": {"t": "A", "n": "CP"}, "2026-09-24|e3": {"t": "A", "n": "AM"}, "2026-11-10|e10": {"t": "A", "n": "AM"}, "2026-11-11|e10": {"t": "A", "n": "AM"}, "2026-11-12|e10": {"t": "A", "n": "AM"}, "2026-11-13|e10": {"t": "A", "n": "AM"}, "2026-11-14|e10": {"t": "A", "n": "AM"}, "2026-11-15|e10": {"t": "A", "n": "AM"}, "2026-11-16|e10": {"t": "A", "n": "AM"}, "2026-11-17|e10": {"t": "A", "n": "AM"}, "2026-11-18|e10": {"t": "A", "n": "AM"}, "2026-11-19|e10": {"t": "A", "n": "AM"}, "2026-11-20|e10": {"t": "A", "n": "AM"}, "2026-11-21|e10": {"t": "A", "n": "AM"}, "2026-11-22|e10": {"t": "A", "n": "AM"}, "2026-11-23|e10": {"t": "A", "n": "AM"}, "2026-11-24|e10": {"t": "A", "n": "AM"}, "2026-11-25|e10": {"t": "A", "n": "AM"}, "2026-11-26|e10": {"t": "A", "n": "AM"}, "2026-11-27|e10": {"t": "A", "n": "AM"}, "2026-11-28|e10": {"t": "A", "n": "AM"}, "2026-11-29|e10": {"t": "A", "n": "AM"}, "2026-11-30|e10": {"t": "A", "n": "AM"}, "2026-12-01|e10": {"t": "A", "n": "AM"}, "2026-12-02|e10": {"t": "A", "n": "AM"}, "2026-12-03|e10": {"t": "A", "n": "AM"}, "2026-12-04|e10": {"t": "A", "n": "AM"}, "2026-12-05|e10": {"t": "A", "n": "AM"}, "2026-12-06|e10": {"t": "A", "n": "AM"}, "2026-12-07|e10": {"t": "A", "n": "AM"}, "2026-12-08|e10": {"t": "A", "n": "AM"}, "2026-12-09|e10": {"t": "A", "n": "AM"}, "2026-12-10|e10": {"t": "A", "n": "AM"}, "2026-12-11|e10": {"t": "A", "n": "AM"}, "2026-12-12|e10": {"t": "A", "n": "AM"}, "2026-12-13|e10": {"t": "A", "n": "AM"}, "2026-12-14|e10": {"t": "A", "n": "AM"}, "2026-12-15|e10": {"t": "A", "n": "AM"}, "2026-12-16|e10": {"t": "A", "n": "AM"}, "2026-12-17|e10": {"t": "A", "n": "AM"}, "2026-12-18|e10": {"t": "A", "n": "AM"}, "2026-12-19|e10": {"t": "A", "n": "AM"}, "2026-12-20|e10": {"t": "A", "n": "AM"}, "2026-12-21|e10": {"t": "A", "n": "AM"}, "2026-12-22|e10": {"t": "A", "n": "AM"}, "2026-12-04|e7": {"t": "A", "n": "AM"}, "2026-12-05|e7": {"t": "A", "n": "AM"}}, "cm": {}}</script>
 <script id="app">
 {
 const $=s=>document.querySelector(s);
@@ -374,7 +377,7 @@ try{const d=JSON.parse(localStorage.getItem(DK)||'null');if(d&&d.base===S.rev&&d
 const now=new Date(),today=ymd(now);
 let wk;try{wk=sessionStorage.getItem('equipe-wk')}catch(e){}
 if(!wk)wk=monday(now);
-let mon=new Date(now.getFullYear(),now.getMonth()+1,1);
+let mon=new Date(now.getFullYear(),now.getMonth(),1);
 let pick=[];
 const wdays=()=>[0,1,2,3,4,5,6].map(i=>addD(wk,i));
 const span=(a,b)=>{const o=[];if(!a||!b)return o;let d=a;while(d<=b&&o.length<370){o.push(d);d=addD(d,1)}return o};
@@ -391,7 +394,7 @@ function defBans(){const o=[];for(let y=2026;y<=2030;y++){const e=easter(y);o.pu
 const bans=()=>Array.isArray(S.ban)?S.ban:defBans();
 const banOf=d=>bans().find(b=>d>=b.from&&d<=b.to);
 const banHit=(a,b)=>bans().filter(x=>a<=x.to&&b>=x.from);
-let PUB=[{"from": "2027-01-21", "name": "Mélissa", "st": "ok", "t": "CP", "to": "2027-01-28"}, {"from": "2027-01-21", "name": "Baya", "st": "ok", "t": "CP", "to": "2027-01-28"}],pubSent='';
+let PUB=[{"from": "2027-01-21", "name": "Mélissa", "st": "ok", "t": "CP", "to": "2027-01-28"}, {"from": "2027-01-21", "name": "Baya", "st": "ok", "t": "CP", "to": "2027-01-28"}, {"from": "2026-09-24", "name": "Léo", "st": "ok", "t": "AM", "to": "2026-09-24"}, {"from": "2026-11-10", "name": "Christine", "st": "ok", "t": "AM", "to": "2026-12-22"}, {"from": "2026-12-04", "name": "Cidem", "st": "ok", "t": "AM", "to": "2026-12-05"}],pubSent='';
 function reqMap(){const m={};for(const r of (OWNER?REQ:PUB)){for(const d of span(r.from,r.to))(m[d]=m[d]||[]).push(r)}return m}
 const reqFor=(M,d,name)=>(M[d]||[]).find(r=>r.name===name&&r.st!=='non');
 
@@ -511,7 +514,8 @@ function renderWeek(){
       if(!x){cls+=off?' rep':' empty';body=rt||(off||!OWNER?'':'+')}
       else if(x.t==='R'){cls+=' rep';body=rt+esc(x.n||'Repos')}
       else{if(x.t==='A')cls+=' abs';const l1=x.s1?`<b>${ft(x.s1)}</b> – ${x.s2?ft(x.e1):'<b>'+ft(x.e1)+'</b>'}`:'';const l2=x.s2?`<br>${ft(x.s2)} – <b>${ft(x.e2)}</b>`:'';
-        body=`${rt}${l1}${l2}<span class="t">${x.t==='A'?esc(x.n||'Absence')+' · ':''}${hm(m)}</span>`}
+        body=x.n==='AM'&&!x.s1?`<b>Arrêt maladie</b>`:`${rt}${l1}${l2}<span class="t">${x.t==='A'?esc(x.n==='CP'?'Congés payés':x.n||'Absence')+' · ':''}${hm(m)}</span>`}
+      if(x&&x.n==='AM')cls+=' am';else if(x&&x.n==='CP')cls+=' cpz';else if(x&&/^r[ée]cup/i.test(x.n||''))cls+=' rcz';
       if(warn.has(K(d,e.id)))cls+=' warn';
       h+=`<td class="${cls}" ${OWNER?'tabindex="0"':''} data-e="${e.id}" data-d="${d}">${body}</td>`});
     const df=OWNER&&e.c&&!cm?s.tot-e.c:0;
@@ -665,14 +669,14 @@ async function checkMail(manual){
   const st=$('#mailSt');if(!MCP){st.textContent='Lecture des mails indisponible ici';return}
   if(mailBusy||(!manual&&Date.now()-lastMail<60000))return;mailBusy=true;lastMail=Date.now();st.textContent='Lecture de vos mails…';
   try{
-    const Q='newer_than:120d -from:me ("#DES" OR subject:congé OR subject:congés OR subject:conges OR subject:récup OR subject:recup OR subject:récupération OR subject:indispo OR subject:indisponible OR subject:indisponibilité OR subject:désidérata OR subject:desiderata OR subject:repos OR subject:absence OR subject:arrêt OR subject:arret OR subject:maladie OR "arrêt maladie" OR "arret maladie" OR "arrêt de travail" OR "arret de travail")';
+    const Q='newer_than:120d ((from:me ("arrêt de travail" OR "arret de travail" OR "arrêt maladie" OR "arret maladie")) OR -from:me ("#DES" OR subject:congé OR subject:congés OR subject:conges OR subject:récup OR subject:recup OR subject:récupération OR subject:indispo OR subject:indisponible OR subject:indisponibilité OR subject:désidérata OR subject:desiderata OR subject:repos OR subject:absence OR subject:arrêt OR subject:arret OR subject:maladie OR "arrêt maladie" OR "arret maladie" OR "arrêt de travail" OR "arret de travail"))';
     const r=await MCP.callTool('Gmail','search_threads',{query:Q,pageSize:30},{cache:false});
     const th=(pl(r).threads||[]);let added=0;const seen=new Set(INB.seen);const todo=[];
     for(const t of th){const ids=(t.messages||[]).map(m=>m.id);if(ids.length&&ids.every(id=>seen.has(id))&&(t.messageCount||ids.length)<=ids.length)continue;
       const g=await MCP.callTool('Gmail','get_thread',{threadId:t.id,messageFormat:'PLAIN_TEXT'},{cache:false});
       for(const m of (pl(g).messages||[])){if(seen.has(m.id))continue;seen.add(m.id);
         const body=String(m.plaintextBody||m.snippet||'');
-        if(String(m.sender||'').toLowerCase()===EMAIL){INB.seen.push(m.id);continue}
+        if(String(m.sender||'').toLowerCase()===EMAIL&&!/arr[êe]t/i.test(String(m.subject||'')+' '+body)){INB.seen.push(m.id);continue}
         const f=findDes(body);
         if(f.length){INB.seen.push(m.id);added+=addFound(f.map(o=>({...o,src:'e-mail'})));continue}
         const dn=(m.addressDisplayNames||[]).find(a=>a.emailAddress===m.sender);
@@ -688,7 +692,7 @@ Voici des e-mails reçus. Pour chacun, dis s'il contient une demande de congés 
 - from et to : dates AAAA-MM-JJ (to = from pour un seul jour). Si l'année manque, prends la prochaine date à venir à partir d'aujourd'hui.
 - note : précision courte utile au gérant (ex. "matin seulement", "mariage"), sinon "".
 - quote : la phrase de l'e-mail qui contient la demande, 120 caractères maximum.
-Ignore les e-mails qui ne sont ni des demandes ni des arrêts d'un salarié (notes de service, publicités, notifications).
+Un e-mail du gérant lui-même (par ex. transfert à la comptable : « l'arrêt de travail de Marie Christine X du 10/11 au 22/12 ») compte aussi comme un arrêt (AM) pour ce salarié : retrouve le prénom dans la liste (ex. Marie Christine → Christine). Ignore les e-mails qui ne sont ni des demandes ni des arrêts d'un salarié (notes de service, publicités, notifications).
 Réponds uniquement avec un tableau JSON, vide s'il n'y a aucune demande :
 [{"msg":"id du message","name":"Léo","t":"CP","from":"2027-01-04","to":"2027-01-08","note":"","quote":"je voudrais poser mes congés du 4 au 8 janvier"}]
 
@@ -714,7 +718,8 @@ async function startOwner(){
       if(d){REQ=JSON.parse(JSON.stringify(d.items||[]));INB={rid:d.rid||1,seen:[...(d.seen||[])]}}
       if(legacyReq.length){addFound(legacyReq);saveInbox()}
       inboxReady=true;savePublic();render();
-      DB.doc('inbox/requests').onSnapshot(sn=>{if(!sn.exists||sn.metadata.hasPendingWrites)return;const x=sn.data();REQ=JSON.parse(JSON.stringify(x.items||[]));INB={rid:x.rid||1,seen:[...(x.seen||[])]};render()},()=>{});
+      {let n=0;const go=()=>{if(ART||n++>20)applyAM(REQ,true);else setTimeout(go,500)};go()}
+      DB.doc('inbox/requests').onSnapshot(sn=>{if(!sn.exists||sn.metadata.hasPendingWrites)return;const x=sn.data();REQ=JSON.parse(JSON.stringify(x.items||[]));INB={rid:x.rid||1,seen:[...(x.seen||[])]};applyAM(REQ,true);render()},()=>{});
     }catch(e){$('#mailSt').textContent='Demandes indisponibles pour le moment'}}
   try{MCP=await CL.use('mcp')}catch(e){MCP=null}
   try{SAMPLE=await CL.use('sample')}catch(e){SAMPLE=null}
@@ -742,7 +747,7 @@ function makePdf(jsPDF){
     doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(60,70,110);doc.text(e.name,M+NW/2,y+bh/2+1.2,{align:'center'});
     doc.setFont('helvetica','normal');doc.setTextColor(40,40,40);doc.text(hm(st.tot),M+NW+DW*7+TW/2,y+bh/2+1.2,{align:'center'});
     if(cm){doc.setFont('helvetica','bold');doc.setTextColor(...G);doc.text(cm,M+NW+DW*7+TW+CW/2,y+bh/2+1.2,{align:'center'})}
-    D.forEach((d,i)=>{const x=S.sh[K(d,e.id)],x0=M+NW+DW*i,half=DW/2;const fill=!x||x.t==='R'?Y:x.t==='A'?GR:null;
+    D.forEach((d,i)=>{const x=S.sh[K(d,e.id)],x0=M+NW+DW*i,half=DW/2;const fill=x&&x.n==='AM'?[245,196,0]:x&&x.n==='CP'?[170,220,185]:x&&/^r[ée]cup/i.test(x.n||'')?[195,232,200]:!x||x.t==='R'?Y:x.t==='A'?GR:null;
       for(let r=0;r<2;r++)for(let c=0;c<2;c++){if(fill){doc.setFillColor(...fill);doc.rect(x0+half*c,y+rh*r,half,rh,'FD')}else doc.rect(x0+half*c,y+rh*r,half,rh)}
       if(fill){doc.setFillColor(...fill);doc.rect(x0,y+rh*2,DW,rh,'FD')}else doc.rect(x0,y+rh*2,DW,rh);
       doc.setFontSize(7.5);doc.setTextColor(20,20,20);
