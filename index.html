@@ -179,6 +179,8 @@ body:not(.owner) .own{display:none}
 .sub2{font-size:14px;font-weight:700;color:var(--ink);margin:6px 0 0}
 @media(max-width:860px){.wrap,.mgr,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.d{min-height:66px;padding:3px}.tag{font-size:10px;padding:0 3px}.fl,.pres{display:none}.mine{font-size:10px}.dow,.grid{grid-template-columns:30px repeat(7,minmax(0,1fr))}.wkn button,.wkn span{font-size:11px}.mnav b{font-size:18px;min-width:7em}.dow div{font-size:11px;padding:6px 1px}h1{font-size:44px}}
+.qk{display:flex;gap:10px;align-items:center;font-size:.9em}.qk input[type=text]{flex:1}#qk.bad{outline:2px solid var(--red)}.wk .t i.pz{display:block;font-style:normal;font-size:.9em}
+#pre button small{display:block;font-size:.8em;opacity:.75}
 </style></head><body>
 <div id="shell">
 <div class="band" style="padding-bottom:0">
@@ -197,7 +199,7 @@ body:not(.owner) .own{display:none}
     <div>
       <div class="cal"><div class="dow"><div>Sem.</div><div>lun.</div><div>mar.</div><div>mer.</div><div>jeu.</div><div>ven.</div><div>sam.</div><div>dim.</div></div><div class="grid" id="grid"></div></div>
       <div class="legend"><span><i style="background:var(--cp)"></i>Congés payés</span><span><i style="background:var(--rc)"></i>Récupération</span><span><i style="background:var(--am)"></i>Arrêt maladie</span><span><i style="background:var(--in)"></i>Indisponible</span><span><i style="background:color-mix(in srgb,var(--ban) 14%,var(--bg));box-shadow:inset 0 0 0 2px var(--ban)"></i>Congés interdits</span><span><i style="background:var(--fer);border:1px solid var(--line)"></i>Férié (Moselle)</span><span class="own"><i style="box-shadow:inset 0 0 0 2px var(--red)"></i>3 absents ou plus</span><span class="own">Pointillés : en attente</span></div>
-      <p class="hint" style="margin-top:6px">Mis à jour le 08/12/2026 à 12:50.</p>
+      <p class="hint" style="margin-top:6px">Mis à jour le 08/12/2026 à 12:56.</p>
       <p class="hint" id="calHint" style="margin-top:6px"></p>
       <a class="btn own" id="waConges" href="https://wa.me/" target="_blank" rel="noopener" style="margin-top:10px;background:#1fa855;border-color:#1fa855;color:#fff;font-weight:700">Partager les congés acceptés du mois sur WhatsApp</a>
     </div>
@@ -289,6 +291,8 @@ body:not(.owner) .own{display:none}
     <span>Créneau 1</span><input type="time" id="s1"><input type="time" id="e1">
     <span>Après coupure</span><input type="time" id="s2"><input type="time" id="e2">
   </div>
+  <label class="qk">Saisie rapide <input type="text" id="qk" placeholder="ex. 7-15  ou  7h30-12 14-18" autocomplete="off"></label>
+  <label class="qk">Pause prévue (min) <input type="number" id="pz" min="0" max="120" step="1" style="width:80px"> <small id="pzh" class="hint"></small></label>
   <div class="pre" id="pre"></div>
   <input type="text" id="enote" placeholder="Note (ex. CP, formation, inventaire)" maxlength="40">
   <div><p class="hint" style="margin-bottom:6px">Appliquer aussi à :</p><div class="days" id="also"></div></div>
@@ -324,7 +328,19 @@ const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.se
 const isoW=s=>{const d=parse(s);d.setDate(d.getDate()+3-((d.getDay()+6)%7));const j=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-j)/864e5-3+((j.getDay()+6)%7))/7)};
 const mn=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
 const seg=(a,b)=>{if(!a||!b)return 0;let d=mn(b)-mn(a);if(d<=0)d+=1440;return d};
-const dur=x=>!x||x.t==='R'?0:seg(x.s1,x.e1)+seg(x.s2,x.e2);
+const dur=x=>!x||x.t==='R'?0:Math.max(0,seg(x.s1,x.e1)+seg(x.s2,x.e2)-(x.t==='W'&&x.p||0));
+/* pause : 3 min par heure travaillée dès 6 h consécutives ; une coupure de moins de 30 min compte comme pause déjà prise */
+function autoP(x){if(!x||x.t!=='W'||!x.s1||!x.e1)return 0;const a=seg(x.s1,x.e1);if(!x.s2||!x.e2)return a>=360?Math.floor(a*3/60):0;
+  const b=seg(x.s2,x.e2);let g=mn(x.s2)-mn(x.e1);if(g<0)g+=1440;
+  if(g<30){const w=a+b;return w+g>=360?Math.max(0,Math.floor(w*3/60)-g):0}
+  return (a>=360?Math.floor(a*3/60):0)+(b>=360?Math.floor(b*3/60):0)}
+/* pause totale affichée : coupure de moins de 30 min + pause déduite */
+const gapOf=x=>{if(!x||!x.e1||!x.s2)return 0;let g=mn(x.s2)-mn(x.e1);if(g<0)g+=1440;return g<30?g:0};
+const pauseOf=x=>!x||x.t!=='W'?0:gapOf(x)+(x.p||0);
+/* saisie rapide : « 7-15 », « 7h30-12 14-18 », « 6:00-10 / 10:20-13 » */
+function quick(v){const T=t=>{const m=String(t).trim().toLowerCase().match(/^(\d{1,2})(?:[h:.]?(\d{2}))?h?$/);if(!m||+m[1]>24||(m[2]&&+m[2]>59))return null;return pad(+m[1]%24)+':'+(m[2]||'00')};
+  const P=String(v||'').toLowerCase().replace(/\s*(?:-|–|à)\s*/g,'-').split(/[\s\/;,+]+|\bet\b/).map(s=>s.trim()).filter(s=>s&&s!=='et').map(s=>s.split('-'));
+  if(!P.length||P.length>2||P.some(q=>q.length!==2))return null;const o=[];for(const[a,b]of P){const x=T(a),y=T(b);if(!x||!y)return null;o.push(x,y)}return o}
 const hm=m=>`${Math.floor(m/60)}:${pad(m%60)}`;
 const ft=t=>t?t.replace(/^0(\d)/,'$1'):'';
 const toMin=v=>{v=String(v||'').trim().replace('h',':').replace(',','.');if(!v)return null;if(v.includes(':')){const[h,m]=v.split(':');return (+h||0)*60+(+m||0)}const n=parseFloat(v);return isNaN(n)?null:Math.round(n*60)};
@@ -339,7 +355,7 @@ function weekText(){const D=wdays(),w=isoW(wk);let t=`*Planning S${w}* (du ${fmt
   for(const e of WE()){const cm=S.cm[K(wk,e.id)];const s=stats(e.id);
     if(cm&&!s.tot){t+=`\n*${e.name}* : ${cm}\n`;continue}
     t+=`\n*${e.name}* (${hm(s.tot)})\n`;
-    D.forEach((d,i)=>{const x=S.sh[K(d,e.id)];let v;if(!x||x.t==='R')v=x&&x.n?x.n:'repos';else{v=x.s1?`${ft(x.s1)}-${ft(x.e1)}${x.s2?' / '+ft(x.s2)+'-'+ft(x.e2):''}`:'';if(x.t==='A')v=(x.n||'absence')+(v?' '+v:'')}t+=`${DS[i]} ${v}\n`})}
+    D.forEach((d,i)=>{const x=S.sh[K(d,e.id)];let v;if(!x||x.t==='R')v=x&&x.n?x.n:'repos';else{v=x.s1?`${ft(x.s1)}-${ft(x.e1)}${x.s2?' / '+ft(x.s2)+'-'+ft(x.e2):''}${pauseOf(x)?` (pause ${pauseOf(x)} min)`:''}`:'';if(x.t==='A')v=(x.n||'absence')+(v?' '+v:'')}t+=`${DS[i]} ${v}\n`})}
   {const wn=document.activeElement===$('#wnote')?$('#wnote').value.trim():(S.wn&&S.wn[wk])||'';if(wn)t+=`\n📝 *Commentaires* :\n${wn}\n`}
   if(S.showPlan!==false)t+=`\nPlanning et demandes de congés : ${URL_APP}`;
   return t}
@@ -482,6 +498,16 @@ function alerts(){
     const all=[pd,...D];all.forEach((d,i)=>{if(!i)return;const a=S.sh[K(all[i-1],e.id)],b=S.sh[K(d,e.id)];
       if(!a||!b||a.t!=='W'||b.t!=='W'||!b.s1||!a.s1)return;const end=a.e2||a.e1;if(!end)return;let ea=mn(end);if(ea<=mn(a.s1))ea+=1440;const rest=1440+mn(b.s1)-ea;
       if(rest<660)out.push(['r',`${e.name} : seulement ${hm(rest)} de repos avant le ${fmt(d,{weekday:'long',day:'numeric'})} (11 h minimum)`,d,e.id])});
+    /* droit local Alsace-Moselle et règles générales */
+    D.forEach((d,i)=>{const x=S.sh[K(d,e.id)];if(!x||x.t!=='W')return;const m=s.per[i],j=fmt(d,{weekday:'long',day:'numeric'}),fer=ferOf(d),ea=easter(+d.slice(0,4));
+      const big=d.slice(5)==='12-25'?'Noël':d===ea?'Pâques':d===addD(ea,49)?'Pentecôte':'';
+      if(big&&m)out.push(['r',`${e.name} travaille le ${j} (${big}) : travail interdit dans le commerce ce jour-là (droit local Alsace-Moselle)`,d,e.id]);
+      else if((i===6||fer)&&m>300)out.push(['r',`${e.name} : ${hm(m)} le ${j}${fer?' ('+fer+')':''} — 5 h maximum le dimanche et les jours fériés dans le commerce (droit local Alsace-Moselle)`,d,e.id]);
+      else if(fer&&m)out.push(['o',`${e.name} travaille le ${j} (${fer}, férié en Alsace-Moselle) : vérifier l'autorisation locale et la majoration`,d,e.id]);
+      const pc=pauseChk(x);if(pc!=null)out.push(['o',`${e.name} : pause de ${pc} min le ${j} pour 6 h de travail ou plus (20 min minimum)`,d,e.id]);
+      if(e.c&&e.c<2100&&x.s2&&x.e1){let g=mn(x.s2)-mn(x.e1);if(g<0)g+=1440;if(g>120)out.push(['o',`${e.name} (temps partiel) : coupure de ${hm(g)} le ${j} (2 h maximum)`,d,e.id])}
+      if(x.s1&&(x.e2||x.e1)){let am=mn(x.e2||x.e1)-mn(x.s1);if(am<=0)am+=1440;if(am>780)out.push(['r',`${e.name} : amplitude de ${hm(am)} le ${j} (13 h maximum)`,d,e.id])}});
+    {const wr=weekRest(e.id);if(wr!=null&&wr<2100)out.push(['o',`${e.name} : repos hebdomadaire le plus long de ${hm(wr)} (35 h consécutives minimum : 24 h + 11 h)`,null,e.id])}
     if(s.worked===7)out.push(['r',`${e.name} : aucun jour de repos cette semaine`,null,e.id]);
     if(s.tot>2880)out.push(['r',`${e.name} : ${hm(s.tot)} sur la semaine (max. 48 h)`,null,e.id]);
     if(e.c&&!cm&&s.tot!==e.c){const df=s.tot-e.c;out.push(['o',`${e.name} : ${hm(s.tot)} planifiées pour ${hm(e.c)} au contrat (${df>0?'+':'−'}${hm(Math.abs(df))})`,null,e.id])}
@@ -489,6 +515,14 @@ function alerts(){
   }
   return out;
 }
+function pauseChk(x){if(!x||x.t!=='W'||!x.s1||!x.e1)return null;const a=seg(x.s1,x.e1),p=x.p||0;
+  if(x.s2&&x.e2){const b=seg(x.s2,x.e2);let g=mn(x.s2)-mn(x.e1);if(g<0)g+=1440;if(g<30)return a+b>=360&&g+p<20?g+p:null;return (a>=360||b>=360)&&p<20?p:null}
+  return a>=360&&p<20?p:null}
+function weekRest(id){const iv=[],days=[addD(wk,-1),...wdays(),addD(wk,7)];let any=false;
+  days.forEach((d,k)=>{const x=S.sh[K(d,id)];if(!x||x.t!=='W')return;for(const[a,b]of[[x.s1,x.e1],[x.s2,x.e2]])if(a&&b){const s0=k*1440+mn(a);iv.push([s0,s0+seg(a,b)]);if(k>0&&k<8)any=true}});
+  if(!any)return null;iv.push([0,0],[9*1440,9*1440]);iv.sort((a,b)=>a[0]-b[0]);
+  let best=0,end=iv[0][1];for(let i=1;i<iv.length;i++){const[a,b]=iv[i];if(a>end&&a>1440&&end<8*1440)best=Math.max(best,a-end);end=Math.max(end,b)}
+  return best}
 function pendingApply(){const R=reqMap(),out=[];for(const d of wdays())for(const e of WE()){const r=reqFor(R,d,e.name);if(r&&r.st==='ok'&&!S.sh[K(d,e.id)])out.push([d,e.id,r])}return out}
 function applyAM(list,auto){const ch=[];for(const r of list){if(r.t!=='AM'||r.st!=='ok')continue;const e=empByName(r.name);if(!e)continue;
     for(const d of span(r.from,r.to)){const x=S.sh[K(d,e.id)];if(!(x&&x.t==='A'&&x.n==='AM'))ch.push([d,e.id])}}
@@ -515,7 +549,7 @@ function renderWeek(){
       if(!x){cls+=off?' rep':' empty';body=rt||(off||!OWNER?'':'+')}
       else if(x.t==='R'){cls+=' rep';body=rt+esc(x.n||'Repos')}
       else{if(x.t==='A')cls+=' abs';const l1=x.s1?`<b>${ft(x.s1)}</b> – ${x.s2?ft(x.e1):'<b>'+ft(x.e1)+'</b>'}`:'';const l2=x.s2?`<br>${ft(x.s2)} – <b>${ft(x.e2)}</b>`:'';
-        body=x.n==='AM'&&!x.s1?`<b>Arrêt maladie</b>`:`${rt}${l1}${l2}<span class="t">${x.t==='A'?esc(x.n==='CP'?'Congés payés':x.n||'Absence')+' · ':''}${hm(m)}</span>`}
+        body=x.n==='AM'&&!x.s1?`<b>Arrêt maladie</b>`:`${rt}${l1}${l2}<span class="t">${x.t==='A'?esc(x.n==='CP'?'Congés payés':x.n||'Absence')+' · ':''}${x.t==='W'?'Total ':''}${hm(m)}${x.t==='W'?`<i class="pz">${pauseOf(x)?'Pause '+pauseOf(x)+' min':'Sans pause'}</i>`:''}</span>`}
       if(x&&x.n==='AM')cls+=' am';else if(x&&x.n==='CP')cls+=' cpz';else if(x&&/^r[ée]cup/i.test(x.n||''))cls+=' rcz';
       if(warn.has(K(d,e.id)))cls+=' warn';
       h+=`<td class="${cls}" ${OWNER?'tabindex="0"':''} data-e="${e.id}" data-d="${d}">${body}</td>`});
@@ -531,7 +565,7 @@ function renderWeek(){
   $('#applyBan').innerHTML=pa.length?`<div class="banner">${pa.length} jour(s) de congé accepté(s) ne sont pas encore reportés sur cette semaine (${esc([...new Set(pa.map(p=>p[2].name))].join(', '))}). <button type="button" id="applyAll" class="pri">Les reporter au planning</button></div>`:'';
   if(OWNER){
     $('#alt').textContent=A.length?`Points à vérifier (${A.length})`:'Points à vérifier';
-    $('#al').innerHTML=A.length?A.map(a=>`<li class="${a[0]}">${esc(a[1])}</li>`).join(''):'<li class="ok">Rien à signaler : repos de 11 h, 10 h maximum par jour, contrats et congés respectés.</li>';
+    $('#al').innerHTML=A.length?A.map(a=>`<li class="${a[0]}">${esc(a[1])}</li>`).join(''):'<li class="ok">Rien à signaler : repos de 11 h et de 35 h, 10 h et 13 h d\'amplitude maximum par jour, pauses, dimanches et fériés (droit local Alsace-Moselle), contrats et congés respectés.</li>';
     $('#team').innerHTML=WE().map(e=>`<li><button type="button" data-e="${e.id}">${esc(e.name)}<span>${hm(stats(e.id).tot)}</span></button></li>`).join('');
   }
 }
@@ -548,26 +582,38 @@ function renderReq(){
 
 /* ---------- éditeur de créneau ---------- */
 let ctx=null;const ed=$('#ed');
-function presets(){const cnt={};for(const k in S.sh){const x=S.sh[k];if(x.t!=='W'||!x.s1)continue;const sig=[x.s1,x.e1,x.s2||'',x.e2||''].join('|');cnt[sig]=(cnt[sig]||0)+1}
-  return Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,8).map(e=>e[0].split('|'))}
+/* horaires types : les plus fréquents du salarié, puis de toute l'équipe */
+function presets(id){const all={},me={};for(const k in S.sh){const x=S.sh[k];if(x.t!=='W'||!x.s1||!x.e1)continue;const sig=[x.s1,x.e1,x.s2||'',x.e2||''].join('|');all[sig]=(all[sig]||0)+1;if(id&&k.endsWith('|'+id))me[sig]=(me[sig]||0)+1}
+  const top=o=>Object.entries(o).filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);const out=[...top(me).slice(0,5)];for(const s of top(all)){if(out.length>=10)break;if(!out.includes(s))out.push(s)}
+  return out.map(s=>s.split('|'))}
+const presetLbl=p=>{const x={t:'W',s1:p[0],e1:p[1]};if(p[2]){x.s2=p[2];x.e2=p[3]}x.p=autoP(x);return `${ft(p[0])}–${ft(p[1])}${p[2]?' / '+ft(p[2])+'–'+ft(p[3]):''}<small>${hm(dur(x))}${pauseOf(x)?' · pause '+pauseOf(x)+' min':''}</small>`};
+let pzMan=false;
 function readEd(){const t=ed.querySelector('input[name=ty]:checked').value;const x={t};
   if(t!=='R')for(const f of['s1','e1','s2','e2']){const v=$('#'+f).value;if(v)x[f]=v}
+  if(t==='W'){const ap=autoP(x);if(!pzMan)$('#pz').value=ap||'';const pv=parseInt($('#pz').value,10);if(pv>0)x.p=pv;
+    $('#pzh').textContent=pzMan&&pv!==ap?`(calcul auto : ${ap} min)`:(gapOf(x)?`coupure de ${gapOf(x)} min déjà comptée comme pause` +(ap?`, + ${ap} min pour atteindre 3 min/h`:''):ap?'calculée automatiquement : 3 min par heure dès 6 h':'pas de pause due (moins de 6 h consécutives)')}
   const n=$('#enote').value.trim();if(n)x.n=n;return x}
-function live(){const x=readEd();$('#times').style.display=x.t==='R'?'none':'';$('#live').textContent=x.t==='R'?'Repos':hm(dur(x))}
-function fillEd(x){x=x||{t:'W'};ed.querySelector(`input[name=ty][value=${x.t}]`).checked=true;for(const f of['s1','e1','s2','e2'])$('#'+f).value=x[f]||'';$('#enote').value=x.n||'';live()}
+function live(){const x=readEd();$('#times').style.display=x.t==='R'?'none':'';for(const q of ed.querySelectorAll('.qk'))q.style.display=x.t==='R'||(x.t==='A'&&q.querySelector('#pz'))?'none':'';
+  $('#live').textContent=x.t==='R'?'Repos':hm(dur(x))+(x.t==='W'?' travaillées'+(pauseOf(x)?` · pause ${pauseOf(x)} min`:''):'')}
+function fillEd(x){x=x||{t:'W'};ed.querySelector(`input[name=ty][value=${x.t}]`).checked=true;for(const f of['s1','e1','s2','e2'])$('#'+f).value=x[f]||'';$('#enote').value=x.n||'';
+  $('#qk').value='';pzMan=x.t==='W'&&x.p!=null&&x.p!==autoP(x);$('#pz').value=x.p||'';live()}
 function openEd(id,d){
   const e=S.emps.find(e=>e.id===id);if(!e)return;ctx={id,d};
   $('#edh').textContent=`${e.name} — ${fmt(d)}`;$('#err').textContent='';
   const prev=S.sh[K(addD(d,-1),id)],r=reqFor(reqMap(),d,e.name);
-  $('#pre').innerHTML=(r?`<button type="button" class="rqb" data-p="req">Appliquer la demande : ${TY[r.t]}${r.st==='att'?' (en attente)':''}</button>`:'')+(prev&&prev.t!=='R'?`<button type="button" data-p="veille">Comme la veille</button>`:'')+presets().map(p=>`<button type="button" data-p="${p.join('|')}">${ft(p[0])}–${ft(p[1])}${p[2]?' / '+ft(p[2])+'–'+ft(p[3]):''}</button>`).join('');
+  $('#pre').innerHTML=(r?`<button type="button" class="rqb" data-p="req">Appliquer la demande : ${TY[r.t]}${r.st==='att'?' (en attente)':''}</button>`:'')+(prev&&prev.t!=='R'?`<button type="button" data-p="veille">Comme la veille</button>`:'')+(presets(id).length?'<p class="hint" style="width:100%;margin:4px 0 0">Horaires types (les plus fréquents) :</p>':'')+presets(id).map(p=>`<button type="button" data-p="${p.join('|')}">${presetLbl(p)}</button>`).join('');
   $('#also').innerHTML=wdays().map(x=>`<label><input type="checkbox" value="${x}" ${x===d?'checked disabled':''}> ${esc(fmt(x,{weekday:'short'}))}</label>`).join('');
-  fillEd(S.sh[K(d,id)]);ed.showModal();
+  fillEd(S.sh[K(d,id)]);ed.showModal();$('#qk').focus();
 }
 $('#pre').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const p=b.dataset.p;
   if(p==='veille'){fillEd(S.sh[K(addD(ctx.d,-1),ctx.id)]);return}
   if(p==='req'){const e=S.emps.find(e=>e.id===ctx.id);const r=reqFor(reqMap(),ctx.d,e.name);if(r)fillEd(fromReq(r));return}
-  const[a,c,s,f]=p.split('|');fillEd({t:'W',s1:a,e1:c,s2:s,e2:f})});
-ed.addEventListener('input',live);ed.addEventListener('change',live);
+  const[a,c,s,f]=p.split('|');const x={t:'W',s1:a,e1:c};if(s){x.s2=s;x.e2=f}x.p=autoP(x)||undefined;fillEd(x)});
+ed.addEventListener('input',ev=>{if(ev.target.id==='pz')pzMan=true;
+  if(ev.target.id==='qk'){const q=quick(ev.target.value);ev.target.classList.toggle('bad',!!ev.target.value.trim()&&!q);
+    if(q){ed.querySelector('input[name=ty][value=W]').checked=true;['s1','e1','s2','e2'].forEach((f,i)=>$('#'+f).value=q[i]||'');pzMan=false}}
+  live()});ed.addEventListener('change',live);
+$('#qk').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('#edf').requestSubmit()}});
 $('#edf').addEventListener('submit',ev=>{ev.preventDefault();const x=readEd();
   if(x.t==='W'){if(!x.s1||!x.e1){$('#err').textContent='Indiquez au moins le début et la fin du premier créneau.';return}}
   if((x.s2&&!x.e2)||(!x.s2&&x.e2)){$('#err').textContent='Le créneau après coupure doit avoir un début et une fin.';return}
@@ -755,7 +801,7 @@ function makePdf(jsPDF){
       const put=(t,cx,cy,b)=>{if(!t)return;doc.setFont('helvetica',b?'bold':'normal');doc.text(ft(t),cx,cy,{align:'center'})};
       if(x&&x.t!=='R'){put(x.s1,x0+half/2,y+rh*.72,true);put(x.e1,x0+half*1.5,y+rh*.72,!x.s2);put(x.s2,x0+half/2,y+rh*1.72,false);put(x.e2,x0+half*1.5,y+rh*1.72,true)}
       if(x&&x.n&&!x.s1){doc.setFont('helvetica','bold');doc.text(x.n,x0+DW/2,y+rh*1.2,{align:'center'})}
-      doc.setFont('helvetica','normal');doc.setTextColor(...G);doc.text(hm(dur(x)),x0+DW/2,y+rh*2.72,{align:'center'})});
+      doc.setFont('helvetica','normal');doc.setTextColor(...G);doc.text(hm(dur(x))+(pauseOf(x)?`  (pause ${pauseOf(x)}')`:''),x0+DW/2,y+rh*2.72,{align:'center'})});
     y+=bh});
   {const wn=(S.wn&&S.wn[wk])||'';if(wn){doc.setFontSize(8);const L=doc.splitTextToSize(wn,281-6),hh=6+L.length*3.6;
     if(y+3+hh>210-M){doc.addPage();y=M}else y+=3;
