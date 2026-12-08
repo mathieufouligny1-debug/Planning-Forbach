@@ -14,7 +14,7 @@
    COLOUR white sheet, sheet green #0a8f47, highlighter yellow for rest, tags green congés / blue récup / amber indispo, red for problems
    TYPE Schibsted Grotesk throughout, tabular figures for times
    LAYOUT tabs across the top; calendar 2/3 with request form 1/3; week sheet full width; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121513);--panel:light-dark(#f4f7f3,#1b201c);--ink:light-dark(#111511,#e9eee8);--mute:light-dark(#5b645c,#9ba59c);--line:light-dark(#c2e0b0,#2f4a33);--soft:light-dark(#e6f3de,#1f2d22);--green:light-dark(#0a8f47,#3cc47a);--cp:light-dark(#0a8f47,#2fae68);--rc:light-dark(#1f5fbf,#5d93e8);--in:light-dark(#b86e00,#e0a040);--red:light-dark(#c62d1f,#ff7a6b);--fer:light-dark(#fff6b0,#4a4410);--yel:light-dark(#fff23a,#5c5410);--yelink:light-dark(#3a3500,#fff7a8);--grey:light-dark(#dcdcdc,#3a3d3b);--head:light-dark(#fdeee2,#2b2420)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121513);--panel:light-dark(#f4f7f3,#1b201c);--ink:light-dark(#111511,#e9eee8);--mute:light-dark(#5b645c,#9ba59c);--line:light-dark(#c2e0b0,#2f4a33);--soft:light-dark(#e6f3de,#1f2d22);--green:light-dark(#0a8f47,#3cc47a);--cp:light-dark(#0a8f47,#2fae68);--rc:light-dark(#3fa34d,#6cc57a);--am:light-dark(#f5c400,#e8c020);--ban:light-dark(#d62828,#ff6b6b);--in:light-dark(#b86e00,#e0a040);--red:light-dark(#c62d1f,#ff7a6b);--fer:light-dark(#e9e4f7,#302b45);--yel:light-dark(#fff23a,#5c5410);--yelink:light-dark(#3a3500,#fff7a8);--grey:light-dark(#dcdcdc,#3a3d3b);--head:light-dark(#fdeee2,#2b2420)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -71,7 +71,11 @@ h2{margin:0;font-size:22px}
 .mine.r{color:var(--yelink);background:var(--yel);border-radius:4px;padding:0 4px;align-self:flex-start}
 .pres{margin-top:auto;font-size:11px;color:var(--mute)}
 .tag{font-size:12px;line-height:1.25;border-radius:5px;padding:1px 5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag.CP{background:var(--cp)}.tag.RC{background:var(--rc)}.tag.IN{background:var(--in)}
+.tag.CP{background:var(--cp)}.tag.RC{background:var(--rc)}.tag.IN{background:var(--in)}.tag.AM{background:var(--am);color:#2b2300}
+.d.ban{background:color-mix(in srgb,var(--ban) 14%,var(--bg));box-shadow:inset 0 0 0 2px var(--ban)}
+.bl{font-size:11px;font-weight:700;color:var(--ban);line-height:1.1}
+.banw{border:2px solid var(--ban);background:color-mix(in srgb,var(--ban) 10%,var(--bg));color:var(--ink);border-radius:8px;padding:8px 10px;font-weight:600;margin:8px 0}
+.wk thead th.ban{box-shadow:inset 0 -4px 0 var(--ban)}
 .tag.att{opacity:.65;outline:1px dashed currentColor}
 .tag.non{text-decoration:line-through;opacity:.4}
 .more{font-size:12px;color:var(--mute)}
@@ -189,8 +193,8 @@ body:not(.owner) .own{display:none}
   <div class="wrap">
     <div>
       <div class="cal"><div class="dow"><div>Sem.</div><div>lun.</div><div>mar.</div><div>mer.</div><div>jeu.</div><div>ven.</div><div>sam.</div><div>dim.</div></div><div class="grid" id="grid"></div></div>
-      <div class="legend"><span><i style="background:var(--cp)"></i>Congés payés</span><span><i style="background:var(--rc)"></i>Récupération</span><span><i style="background:var(--in)"></i>Indisponible</span><span><i style="background:var(--fer);border:1px solid var(--line)"></i>Férié (Moselle)</span><span class="own"><i style="box-shadow:inset 0 0 0 2px var(--red)"></i>3 absents ou plus</span><span class="own">Pointillés : en attente</span></div>
-      <p class="hint" style="margin-top:6px">Mis à jour le 08/12/2026 à 12:09.</p>
+      <div class="legend"><span><i style="background:var(--cp)"></i>Congés payés</span><span><i style="background:var(--rc)"></i>Récupération</span><span><i style="background:var(--am)"></i>Arrêt maladie</span><span><i style="background:var(--in)"></i>Indisponible</span><span><i style="background:color-mix(in srgb,var(--ban) 14%,var(--bg));box-shadow:inset 0 0 0 2px var(--ban)"></i>Congés interdits</span><span><i style="background:var(--fer);border:1px solid var(--line)"></i>Férié (Moselle)</span><span class="own"><i style="box-shadow:inset 0 0 0 2px var(--red)"></i>3 absents ou plus</span><span class="own">Pointillés : en attente</span></div>
+      <p class="hint" style="margin-top:6px">Mis à jour le 08/12/2026 à 12:26.</p>
       <p class="hint" id="calHint" style="margin-top:6px"></p>
       <a class="btn own" id="waConges" href="https://wa.me/" target="_blank" rel="noopener" style="margin-top:10px;background:#1fa855;border-color:#1fa855;color:#fff;font-weight:700">Partager les congés acceptés du mois sur WhatsApp</a>
     </div>
@@ -241,7 +245,7 @@ body:not(.owner) .own{display:none}
   <div class="mgr">
     <section>
       <div style="display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px"><h2>Demandes reçues</h2><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="hint" id="mailSt"></span><button type="button" id="mailBtn">Vérifier mes mails</button></div></div>
-      <p class="hint" style="margin-bottom:8px">Les e-mails de demande (objet contenant « Congés », « Récup », « Indispo »…) sont lus par Claude et arrivent ici tout seuls. Vérifiez chaque demande avant de l'accepter : l'extrait du mail est affiché en italique. Visible par vous seul.</p>
+      <p class="hint" style="margin-bottom:8px">Les e-mails de demande et d'arrêt maladie (objet contenant « Congés », « Récup », « Indispo », « Arrêt »…) sont lus par Claude et arrivent ici tout seuls. Vérifiez chaque demande avant de l'accepter : l'extrait du mail est affiché en italique. Visible par vous seul.</p>
       <div class="scroll" style="border:0"><table class="rq"><thead><tr><th>Salarié</th><th>Type</th><th>Dates</th><th>Décision</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
     <section class="card">
@@ -249,6 +253,20 @@ body:not(.owner) .own{display:none}
       <label>Si une demande n'est arrivée que par WhatsApp : collez le message<textarea id="paste" rows="4" placeholder="Collez ici le message envoyé par le salarié"></textarea></label>
       <button type="button" id="parse">Ajouter la demande collée</button>
       <p class="hint" id="perr"></p>
+      <h3 class="sub2" style="margin-top:14px">Ajouter une absence (arrêt maladie, congé posé à l'oral…)</h3>
+      <div class="abs-f" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <label>Salarié<select id="abN"></select></label>
+        <label>Type<select id="abT"><option value="AM">Arrêt maladie</option><option value="CP">Congés payés</option><option value="RC">Récupération</option><option value="IN">Indisponible</option></select></label>
+        <label>Du<input type="date" id="abF"></label><label>Au<input type="date" id="abTo"></label>
+      </div>
+      <button type="button" id="abAdd">Ajouter (acceptée directement)</button>
+      <p class="hint" id="abMsg"></p>
+      <h3 class="sub2" style="margin-top:14px">Périodes où les congés sont interdits</h3>
+      <ul id="banL" style="list-style:none;padding:0;margin:0 0 8px;display:grid;gap:6px"></ul>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><label>Du<input type="date" id="bnF"></label><label>Au<input type="date" id="bnT"></label></div>
+      <label>Nom de la période<input type="text" id="bnL" maxlength="40" placeholder="ex. Inventaire, soldes…"></label>
+      <button type="button" id="bnAdd">Ajouter la période</button>
+      <p class="hint">Les salariés voient ces périodes en rouge et ne peuvent pas envoyer de demande dessus. Pensez à « Enregistrer ».</p>
       <label>Numéros WhatsApp qui reçoivent les demandes (un par ligne : prénom puis numéro)<textarea id="num" rows="3" placeholder="Mathieu 06 12 34 56 78"></textarea></label>
       <label class="chk"><input type="checkbox" id="showPlan"> Montrer le planning aux salariés (onglet Semaine en lecture seule, et leurs horaires dans le calendrier)</label>
       <p class="hint">La liste des salariés se gère dans l'onglet Semaine. Pensez à « Enregistrer » : les salariés voient la version enregistrée.</p>
@@ -308,7 +326,7 @@ const ft=t=>t?t.replace(/^0(\d)/,'$1'):'';
 const toMin=v=>{v=String(v||'').trim().replace('h',':').replace(',','.');if(!v)return null;if(v.includes(':')){const[h,m]=v.split(':');return (+h||0)*60+(+m||0)}const n=parseFloat(v);return isNaN(n)?null:Math.round(n*60)};
 const fmt=(s,o)=>parse(s).toLocaleDateString('fr-FR',o||{weekday:'long',day:'numeric',month:'long'});
 const K=(d,id)=>d+'|'+id;
-const TY={CP:'Congés payés',RC:'Récupération',IN:'Indisponible'},TS={CP:'Congés',RC:'Récup',IN:'Indispo'};
+const TY={CP:'Congés payés',RC:'Récupération',IN:'Indisponible',AM:'Arrêt maladie'},TS={CP:'Congés',RC:'Récup',IN:'Indispo',AM:'Arrêt maladie'};
 const ST={att:'En attente',ok:'Acceptée',non:'Refusée'};
 const DK='equipe-draft';
 const URL_APP='https://mathieufouligny1-debug.github.io/Planning-Forbach/';
@@ -369,7 +387,11 @@ function feries(y){if(ferCache[y])return ferCache[y];const e=easter(y),o={};
   [['01-01','Jour de l\'an'],['05-01','Fête du travail'],['05-08','Victoire 1945'],['07-14','Fête nationale'],['08-15','Assomption'],['11-01','Toussaint'],['11-11','Armistice'],['12-25','Noël'],['12-26','Saint-Étienne']].forEach(([d,n])=>o[`${y}-${d}`]=n);
   o[addD(e,-2)]='Vendredi saint';o[addD(e,1)]='Lundi de Pâques';o[addD(e,39)]='Ascension';o[addD(e,50)]='Lundi de Pentecôte';return ferCache[y]=o}
 const ferOf=s=>feries(+s.slice(0,4))[s];
-let PUB=[{"from": "2027-01-15", "name": "Mélissa", "st": "ok", "t": "CP", "to": "2027-01-20"}, {"from": "2027-03-08", "name": "Mélissa", "st": "ok", "t": "CP", "to": "2027-03-15"}],pubSent='';
+function defBans(){const o=[];for(let y=2026;y<=2030;y++){const e=easter(y);o.push({from:addD(e,-7),to:addD(e,7),l:'Pâques'});o.push({from:y+'-12-15',to:(y+1)+'-01-01',l:'Fêtes de fin d\'année'})}return o.sort((a,b)=>a.from.localeCompare(b.from))}
+const bans=()=>Array.isArray(S.ban)?S.ban:defBans();
+const banOf=d=>bans().find(b=>d>=b.from&&d<=b.to);
+const banHit=(a,b)=>bans().filter(x=>a<=x.to&&b>=x.from);
+let PUB=[{"from": "2027-01-21", "name": "Mélissa", "st": "ok", "t": "CP", "to": "2027-01-28"}, {"from": "2027-01-21", "name": "Baya", "st": "ok", "t": "CP", "to": "2027-01-28"}],pubSent='';
 function reqMap(){const m={};for(const r of (OWNER?REQ:PUB)){for(const d of span(r.from,r.to))(m[d]=m[d]||[]).push(r)}return m}
 const reqFor=(M,d,name)=>(M[d]||[]).find(r=>r.name===name&&r.st!=='non');
 
@@ -404,11 +426,11 @@ function renderCal(){
     h+=`<div class="wkn">${planVisible()?`<button type="button" data-w="${ws}" aria-label="Ouvrir la semaine ${isoW(ws)}">S${isoW(ws)}</button>`:`<span>S${isoW(ws)}</span>`}</div>`;
     for(let i=0;i<7;i++){const d=addD(ws,i),dd=parse(d);
       const list=(M[d]||[]).slice().sort((x,y)=>x.name.localeCompare(y.name));const off=list.filter(r=>r.st!=='non').length;
-      const fer=ferOf(d);const cls=['d'];if(dd.getMonth()!==mon.getMonth())cls.push('out');if(fer)cls.push('fer');if(d===today)cls.push('today');if(d<today)cls.push('past');
+      const fer=ferOf(d);const cls=['d'];if(dd.getMonth()!==mon.getMonth())cls.push('out');const bn=banOf(d);if(fer)cls.push('fer');if(bn)cls.push('ban');if(d===today)cls.push('today');if(d<today)cls.push('past');
       if(a&&b&&d>=a&&d<=b)cls.push('sel');if(OWNER&&off>=3)cls.push('crowd');
       let mine='';if(me){const x=S.sh[K(d,me.id)];if(x&&x.t==='R')mine='<span class="mine r">Repos</span>';else if(x&&x.s1)mine=`<span class="mine">${ft(x.s1)}–${ft(x.e2||x.e1)}</span>`}
       let pres='';if(planVisible()){let p=0;for(const e of S.emps){const x=S.sh[K(d,e.id)];if(x&&x.t==='W'&&dur(x))p++}if(p)pres=`<span class="pres">${p} pers. planifiées</span>`}
-      h+=`<div class="${cls.join(' ')}" tabindex="0" data-d="${d}" aria-label="${esc(fmt(d))}${fer?' (férié)':''}${list.length?', '+list.length+' demande(s)':''}"><span class="n">${dd.getDate()}</span>${fer?`<span class="fl">${esc(fer)}</span>`:''}${mine}${list.slice(0,4).map(r=>`<span class="tag ${r.t} ${r.st}" title="${esc(r.name+' · '+TY[r.t]+' · '+ST[r.st]+(r.note?' · '+r.note:''))}">${esc(r.name)}</span>`).join('')}${list.length>4?`<span class="more">+${list.length-4}</span>`:''}${pres}</div>`}}
+      h+=`<div class="${cls.join(' ')}" tabindex="0" data-d="${d}" aria-label="${esc(fmt(d))}${fer?' (férié)':''}${list.length?', '+list.length+' demande(s)':''}"><span class="n">${dd.getDate()}</span>${fer?`<span class="fl">${esc(fer)}</span>`:''}${bn&&(d===bn.from||dd.getDay()===1||dd.getDate()===1)?`<span class="bl">Congés interdits</span>`:''}${mine}${list.slice(0,4).map(r=>`<span class="tag ${r.t} ${r.st}" title="${esc(r.name+' · '+TY[r.t]+' · '+ST[r.st]+(r.note?' · '+r.note:''))}">${esc(r.name)}</span>`).join('')}${list.length>4?`<span class="more">+${list.length-4}</span>`:''}${pres}</div>`}}
   $('#grid').innerHTML=h;
   {const m0=ymd(mon),m1=ymd(new Date(mon.getFullYear(),mon.getMonth()+1,0));const acc=(OWNER?REQ:PUB).filter(r=>r.st==='ok'&&r.from<=m1&&r.to>=m0).sort((x,y)=>x.from.localeCompare(y.from));
     const ds=d=>fmt(d,{weekday:'short',day:'numeric',month:'short'});
@@ -422,8 +444,9 @@ const parseNums=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const 
 let curTxt='',step=0;
 function updForm(){
   const who=$('#who').value,t=document.querySelector('input[name=t]:checked').value,a=$('#from').value,b=$('#to').value,note=$('#note').value.trim();
-  const ok=!!(who&&a&&b&&a<=b);const n=ok?span(a,b).length:0;
+  const bh=a&&b&&a<=b?banHit(a,b):[];const ok=!!(who&&a&&b&&a<=b)&&!bh.length;const n=a&&b&&a<=b?span(a,b).length:0;
   $('#sum').textContent=!a||!b?'Choisissez vos dates':a>b?'La date de fin est avant la date de début':`${TY[t]} : ${n} jour${n>1?'s':''}`;
+  const bw=bh.length?`<div class="banw">Ces dates tombent dans une période où les congés sont interdits (${bh.map(x=>esc(x.l)+' : du '+esc(fmt(x.from,{day:'numeric',month:'long'}))+' au '+esc(fmt(x.to,{day:'numeric',month:'long',year:'numeric'}))).join(' ; ')}). Choisissez d'autres dates ou voyez directement avec le gérant.</div>`:'';
   const txt=ok?`Bonjour, voici mon désidérata :\n${who} — ${TY[t]}\n${a===b?'le '+fmt(a,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'du '+fmt(a)+' au '+fmt(b,{weekday:'long',day:'numeric',month:'long',year:'numeric'})} (${n} jour${n>1?'s':''})${note?'\nPrécision : '+note:''}\n\n#DES ${who}|${t}|${a}|${b}|${note.replace(/\|/g,'/')}`:'';
   const L=S.wa,q=encodeURIComponent(txt),dis=`aria-disabled="${ok?'false':'true'}"`,names=L.map(o=>o.n).join(' et ');
   const subj=encodeURIComponent(ok?`Désidérata ${who} - ${TS[t]} ${a===b?a:a+' au '+b}`:'');
@@ -434,7 +457,7 @@ function updForm(){
   const d2=`aria-disabled="${ok&&step>=1?'false':'true'}"`;
   if(L.length){h+=`<p class="sub2">2. Obligatoire : envoyer aussi la demande sur WhatsApp à ${esc(L.map(o=>o.n).join(' ou à '))}</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px">${L.map(o=>`<a class="btn wa" data-step="2" href="https://wa.me/${intl(o.num)}?text=${q}" target="_blank" rel="noopener" ${d2}>Envoyer à ${esc(o.n)}</a>`).join('')}</div>`}
   h+=step>=2?`<p class="sub2" style="color:var(--green)">✓ Demande envoyée. Le gérant vous répondra.</p>`:'';
-  $('#was').innerHTML=h;curTxt=txt;
+  $('#was').innerHTML=bw+h;curTxt=txt;
   $('#wah').textContent=!L.length?'':step===0?'Commencez par l\'étape 1 (e-mail) : l\'étape 2 se débloque ensuite.':step===1?'Étape 1 faite. Envoyez maintenant la demande sur WhatsApp (étape 2) pour terminer.':'';
   $('#addMe').hidden=!OWNER;$('#addMe').disabled=!ok;
   try{if(who)localStorage.setItem('equipe-me',who)}catch(e){}
@@ -463,7 +486,11 @@ function alerts(){
   return out;
 }
 function pendingApply(){const R=reqMap(),out=[];for(const d of wdays())for(const e of S.emps){const r=reqFor(R,d,e.name);if(r&&r.st==='ok'&&!S.sh[K(d,e.id)])out.push([d,e.id,r])}return out}
-const fromReq=r=>r.t==='CP'?{t:'A',n:'CP'}:r.t==='RC'?{t:'R',n:'Récup'}:{t:'R',n:'Indispo'};
+function applyAM(list,auto){const ch=[];for(const r of list){if(r.t!=='AM'||r.st!=='ok')continue;const e=empByName(r.name);if(!e)continue;
+    for(const d of span(r.from,r.to)){const x=S.sh[K(d,e.id)];if(!(x&&x.t==='A'&&x.n==='AM'))ch.push([d,e.id])}}
+  if(!ch.length)return 0;const wasDirty=dirty;mutate(()=>{for(const[d,id]of ch)S.sh[K(d,id)]={t:'A',n:'AM'}});
+  if(auto&&!wasDirty&&ART)$('#save').click();return ch.length}
+const fromReq=r=>r.t==='AM'?{t:'A',n:'AM'}:r.t==='CP'?{t:'A',n:'CP'}:r.t==='RC'?{t:'R',n:'Récup'}:{t:'R',n:'Indispo'};
 function renderWeek(){
   try{sessionStorage.setItem('equipe-wk',wk)}catch(e){}
   const D=wdays(),w=isoW(wk),R=reqMap();
@@ -474,7 +501,7 @@ function renderWeek(){
   document.body.classList.toggle('ed',OWNER);$('#acts').hidden=!OWNER;$('#wkCols').hidden=!OWNER;$('#pdf').hidden=!DL||!OWNER;$('#undo').disabled=!hist.length;
   const A=OWNER?alerts():[],warn=new Set(A.filter(a=>a[2]).map(a=>K(a[2],a[3])));
   let grand=0;const dayTot=D.map(()=>0),pres=D.map(()=>0);
-  let h=`<thead><tr><th class="nm">Nom</th>${D.map(d=>`<th class="${d===today?'today':''}">${esc(fmt(d,{weekday:'long',day:'numeric',month:'long'}))}${ferOf(d)?'<br>'+esc(ferOf(d)):''}</th>`).join('')}<th>Total</th><th>Commentaire</th></tr></thead><tbody>`;
+  let h=`<thead><tr><th class="nm">Nom</th>${D.map(d=>`<th class="${d===today?'today':''}${banOf(d)?' ban':''}" ${banOf(d)?'title="Congés interdits"':''}>${esc(fmt(d,{weekday:'long',day:'numeric',month:'long'}))}${ferOf(d)?'<br>'+esc(ferOf(d)):''}</th>`).join('')}<th>Total</th><th>Commentaire</th></tr></thead><tbody>`;
   for(const e of S.emps){
     const s=stats(e.id),cm=S.cm[K(wk,e.id)]||'';grand+=s.tot;const off=cm&&!s.tot;
     h+=`<tr class="${off?'off':''}"><td class="nm" data-e="${e.id}">${esc(e.name)}${OWNER?`<small>${e.c?'contrat '+hm(e.c):'contrat non suivi'}</small>`:''}</td>`;
@@ -507,7 +534,9 @@ function renderWeek(){
 /* ---------- demandes ---------- */
 function renderReq(){
   const rs=REQ.slice().sort((x,y)=>(x.st==='att'?0:1)-(y.st==='att'?0:1)||x.from.localeCompare(y.from));
-  $('#rows').innerHTML=rs.length?rs.map(r=>{const n=span(r.from,r.to).length;return `<tr><td><b>${esc(r.name)}</b>${r.note?`<br><span class="hint">${esc(r.note)}</span>`:''}${r.orig?`<br><span class="hint" style="font-style:italic">« ${esc(r.orig)} »</span>`:''}</td><td><span class="tag ${r.t}">${TY[r.t]}</span></td><td style="white-space:nowrap"><button type="button" data-go="${r.from}" style="min-height:0;padding:2px 6px;border:0;text-decoration:underline">${esc(r.from===r.to?fmt(r.from,{weekday:'short',day:'numeric',month:'short'}):fmt(r.from,{day:'numeric',month:'short'})+' → '+fmt(r.to,{day:'numeric',month:'short'}))}</button><br><span class="hint">${n} j · S${isoW(r.from)}${isoW(r.to)!==isoW(r.from)?'–S'+isoW(r.to):''}</span></td><td><div class="stb"><button type="button" data-id="${r.id}" data-s="ok" class="${r.st==='ok'?'on':''}">Accepter</button><button type="button" data-id="${r.id}" data-s="non" class="no ${r.st==='non'?'on':''}">Refuser</button></div></td><td><button type="button" data-id="${r.id}" data-s="del" aria-label="Supprimer">✕</button></td></tr>`}).join(''):'<tr><td colspan="5" class="hint" style="padding:20px 6px">Aucune demande pour l\'instant. Collez un message WhatsApp reçu, ou ajoutez une demande depuis le calendrier.</td></tr>';
+  $('#rows').innerHTML=rs.length?rs.map(r=>{const n=span(r.from,r.to).length;const bz=banHit(r.from,r.to);return `<tr${bz.length?' style="box-shadow:inset 4px 0 0 var(--ban)"':''}><td><b>${esc(r.name)}</b>${bz.length?`<br><span class="bl" style="font-size:12px">⚠ Période interdite : ${esc(bz.map(x=>x.l).join(', '))}</span>`:''}${r.note?`<br><span class="hint">${esc(r.note)}</span>`:''}${r.orig?`<br><span class="hint" style="font-style:italic">« ${esc(r.orig)} »</span>`:''}</td><td><span class="tag ${r.t}">${TY[r.t]}</span></td><td style="white-space:nowrap"><button type="button" data-go="${r.from}" style="min-height:0;padding:2px 6px;border:0;text-decoration:underline">${esc(r.from===r.to?fmt(r.from,{weekday:'short',day:'numeric',month:'short'}):fmt(r.from,{day:'numeric',month:'short'})+' → '+fmt(r.to,{day:'numeric',month:'short'}))}</button><br><span class="hint">${n} j · S${isoW(r.from)}${isoW(r.to)!==isoW(r.from)?'–S'+isoW(r.to):''}</span></td><td><div class="stb"><button type="button" data-id="${r.id}" data-s="ok" class="${r.st==='ok'?'on':''}">Accepter</button><button type="button" data-id="${r.id}" data-s="non" class="no ${r.st==='non'?'on':''}">Refuser</button></div></td><td><button type="button" data-id="${r.id}" data-s="del" aria-label="Supprimer">✕</button></td></tr>`}).join(''):'<tr><td colspan="5" class="hint" style="padding:20px 6px">Aucune demande pour l\'instant. Collez un message WhatsApp reçu, ou ajoutez une demande depuis le calendrier.</td></tr>';
+  {const cur=$('#abN').value;$('#abN').innerHTML=S.emps.map(e=>`<option>${esc(e.name)}</option>`).join('');if(cur)$('#abN').value=cur}
+  $('#banL').innerHTML=bans().map((b,i)=>`<li style="display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:4px solid var(--ban);border-radius:6px;padding:4px 8px"><span><b>${esc(b.l||'Interdit')}</b> · du ${esc(fmt(b.from,{day:'numeric',month:'short',year:'numeric'}))} au ${esc(fmt(b.to,{day:'numeric',month:'short',year:'numeric'}))}</span><button type="button" data-bdel="${i}" style="min-height:32px">Retirer</button></li>`).join('')||'<li class="hint">Aucune période.</li>';
   if(document.activeElement!==$('#num'))$('#num').value=S.wa.map(o=>`${o.n} ${o.num}`).join('\n');
   $('#showPlan').checked=S.showPlan!==false;
 }
@@ -601,11 +630,18 @@ $('#parse').addEventListener('click',()=>{const t=$('#paste').value;const re=/#D
 $('#num').addEventListener('change',()=>mutate(()=>S.wa=parseNums($('#num').value)));
 $('#wnote').addEventListener('change',()=>{const v=$('#wnote').value.trim();mutate(()=>{S.wn=S.wn||{};if(v)S.wn[wk]=v;else delete S.wn[wk]})});
 $('#wnote').addEventListener('input',()=>{$('#waWeek').href='https://wa.me/?text='+encodeURIComponent(weekText())});
+$('#abAdd').addEventListener('click',()=>{const name=$('#abN').value,t=$('#abT').value;let a=$('#abF').value,b=$('#abTo').value||a;
+  if(!name||!a){$('#abMsg').textContent='Choisissez le salarié et les dates.';return}if(b<a)[a,b]=[b,a];
+  reqChange(()=>REQ.push({id:'r'+(INB.rid++),name,t,from:a,to:b,note:'',st:'ok',src:'gérant',orig:'',at:new Date().toISOString()}));
+  if(t==='AM')applyAM(REQ.slice(-1),false);
+  $('#abMsg').textContent=`${TY[t]} ajouté pour ${name}.`+(t==='AM'?' Reporté sur le planning : pensez à « Enregistrer ».':'');$('#abF').value=$('#abTo').value=''});
+$('#bnAdd').addEventListener('click',()=>{let a=$('#bnF').value,b=$('#bnT').value||a;if(!a)return;if(b<a)[a,b]=[b,a];const l=$('#bnL').value.trim()||'Congés interdits';
+  mutate(()=>{S.ban=bans().concat([{from:a,to:b,l}]).sort((x,y)=>x.from.localeCompare(y.from))});$('#bnF').value=$('#bnT').value=$('#bnL').value=''});
+$('#banL').addEventListener('click',e=>{const x=e.target.closest('[data-bdel]');if(!x)return;const i=+x.dataset.bdel;mutate(()=>{const L=bans().slice();L.splice(i,1);S.ban=L})});
 $('#showPlan').addEventListener('change',()=>mutate(()=>S.showPlan=$('#showPlan').checked));
 
 function buildDoc(){const json=JSON.stringify(S,(k,v)=>k==='req'||k==='rid'?undefined:v).replace(/</g,'\\u003c');
-  return `<!DOCTYPE html>\n<html lang="fr"><head>
-<meta name="robots" content="noindex,nofollow">\n${SNAP.head}</head><body>\n${SNAP.shell}\n<script type="application/json" id="data">${json}<\/script>\n${SNAP.app}\n</body></html>`}
+  return `<!DOCTYPE html>\n<html lang="fr"><head>\n${SNAP.head}</head><body>\n${SNAP.shell}\n<script type="application/json" id="data">${json}<\/script>\n${SNAP.app}\n</body></html>`}
 $('#save').addEventListener('click',async()=>{if(!ART)return;const prev={rev:S.rev||0,saved:S.saved};
   S.rev=prev.rev+1;S.saved=new Date().toISOString();$('#save').disabled=true;$('#st').textContent='Enregistrement…';
   try{localStorage.removeItem(DK)}catch(e){}
@@ -620,7 +656,7 @@ function savePublic(){if(!DB)return;const items=REQ.filter(r=>r.st==='ok').map(r
 function saveInbox(){if(!DB)return;savePublic();const body={items:REQ,rid:INB.rid,seen:INB.seen.slice(-500)};
   wq=wq.then(()=>DB.doc('inbox/requests').set(body)).then(()=>{$('#mailSt').dataset.err=''}).catch(e=>{$('#mailSt').textContent='Enregistrement des demandes impossible ('+(e&&e.code||'erreur')+')'})}
 function reqChange(fn){fn();saveInbox();render()}
-function addFound(found){let n=0;for(const o of found){if(!REQ.some(r=>r.name===o.name&&r.from===o.from&&r.to===o.to&&r.t===o.t)){REQ.push({id:'r'+(INB.rid++),name:o.name,t:o.t,from:o.from,to:o.to,note:o.note||'',st:'att',src:o.src||'',orig:o.orig||'',at:new Date().toISOString()});n++}}return n}
+function addFound(found){let n=0;for(const o of found){if(!REQ.some(r=>r.name===o.name&&r.from===o.from&&r.to===o.to&&r.t===o.t)){REQ.push({id:'r'+(INB.rid++),name:o.name,t:o.t,from:o.from,to:o.to,note:o.note||'',st:o.t==='AM'?'ok':'att',src:o.src||'',orig:o.orig||'',at:new Date().toISOString()});n++}}return n}
 const DES=/#DES\s+([^|\n]+)\|(CP|RC|IN)\|(\d{4}-\d{2}-\d{2})\|(\d{4}-\d{2}-\d{2})\|?([^\n]*)/g;
 function findDes(t){const out=[];let m;DES.lastIndex=0;while((m=DES.exec(t||'')))out.push({name:m[1].trim(),t:m[2],from:m[3],to:m[4],note:(m[5]||'').trim()});return out}
 const pl=r=>{let p=r&&r.payload;if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}return p||{}};
@@ -629,7 +665,7 @@ async function checkMail(manual){
   const st=$('#mailSt');if(!MCP){st.textContent='Lecture des mails indisponible ici';return}
   if(mailBusy||(!manual&&Date.now()-lastMail<60000))return;mailBusy=true;lastMail=Date.now();st.textContent='Lecture de vos mails…';
   try{
-    const Q='newer_than:120d -from:me ("#DES" OR subject:congé OR subject:congés OR subject:conges OR subject:récup OR subject:recup OR subject:récupération OR subject:indispo OR subject:indisponible OR subject:indisponibilité OR subject:désidérata OR subject:desiderata OR subject:repos OR subject:absence)';
+    const Q='newer_than:120d -from:me ("#DES" OR subject:congé OR subject:congés OR subject:conges OR subject:récup OR subject:recup OR subject:récupération OR subject:indispo OR subject:indisponible OR subject:indisponibilité OR subject:désidérata OR subject:desiderata OR subject:repos OR subject:absence OR subject:arrêt OR subject:arret OR subject:maladie OR "arrêt maladie" OR "arret maladie" OR "arrêt de travail" OR "arret de travail")';
     const r=await MCP.callTool('Gmail','search_threads',{query:Q,pageSize:30},{cache:false});
     const th=(pl(r).threads||[]);let added=0;const seen=new Set(INB.seen);const todo=[];
     for(const t of th){const ids=(t.messages||[]).map(m=>m.id);if(ids.length&&ids.every(id=>seen.has(id))&&(t.messageCount||ids.length)<=ids.length)continue;
@@ -647,12 +683,12 @@ async function checkMail(manual){
         for(let k=0;k<todo.length;k+=12){const part=todo.slice(k,k+12);
           const prompt=`Tu aides le gérant d'un magasin à enregistrer les demandes de ses salariés. Aujourd'hui : ${today} (format AAAA-MM-JJ).
 Salariés : ${S.emps.map(e=>e.name).join(', ')}.
-Voici des e-mails reçus. Pour chacun, dis s'il contient une demande de congés payés (CP), de récupération (RC) ou d'indisponibilité / jour de repos souhaité (IN), et extrais-la. Un e-mail peut contenir plusieurs demandes (plusieurs périodes).
+Voici des e-mails reçus. Pour chacun, dis s'il contient une demande de congés payés (CP), de récupération (RC), d'indisponibilité / jour de repos souhaité (IN), ou un arrêt maladie / arrêt de travail (AM : le salarié prévient qu'il est malade ou envoie son arrêt, avec ses dates ; si seule la date de début est donnée, to = from), et extrais-la. Un e-mail peut contenir plusieurs demandes (plusieurs périodes).
 - name : le prénom exact de la liste des salariés (déduis-le de la signature, du texte ou de l'expéditeur) ; si aucun ne correspond, le prénom trouvé.
 - from et to : dates AAAA-MM-JJ (to = from pour un seul jour). Si l'année manque, prends la prochaine date à venir à partir d'aujourd'hui.
 - note : précision courte utile au gérant (ex. "matin seulement", "mariage"), sinon "".
 - quote : la phrase de l'e-mail qui contient la demande, 120 caractères maximum.
-Ignore les e-mails qui ne sont pas des demandes d'un salarié (notes de service, publicités, notifications).
+Ignore les e-mails qui ne sont ni des demandes ni des arrêts d'un salarié (notes de service, publicités, notifications).
 Réponds uniquement avec un tableau JSON, vide s'il n'y a aucune demande :
 [{"msg":"id du message","name":"Léo","t":"CP","from":"2027-01-04","to":"2027-01-08","note":"","quote":"je voudrais poser mes congés du 4 au 8 janvier"}]
 
@@ -661,11 +697,11 @@ E-MAILS :
           let arr;try{arr=await SAMPLE.json(prompt,{modelTier:'default'})}catch(e){const c=e&&e.code;
             st.textContent=c==='not_granted'||c==='sampling_disabled'?'Autorisez Claude à lire les e-mails (cliquez sur « Vérifier mes mails »).':c==='rate_limited'?'Limite d\'utilisation de Claude atteinte, réessayez plus tard.':'Claude n\'a pas pu lire les e-mails, réessayez.';saveInbox();render();mailBusy=false;return}
           const ok=new Set(part.map(m=>m.id)),D=/^\d{4}-\d{2}-\d{2}$/;
-          const f=(Array.isArray(arr)?arr:[]).filter(o=>o&&ok.has(String(o.msg))&&['CP','RC','IN'].includes(o.t)&&D.test(o.from)&&D.test(o.to||o.from)&&o.name).map(o=>{let a=String(o.from),b=String(o.to||o.from);if(b<a)[a,b]=[b,a];
+          const f=(Array.isArray(arr)?arr:[]).filter(o=>o&&ok.has(String(o.msg))&&['CP','RC','IN','AM'].includes(o.t)&&D.test(o.from)&&D.test(o.to||o.from)&&o.name).map(o=>{let a=String(o.from),b=String(o.to||o.from);if(b<a)[a,b]=[b,a];
             return{name:String(o.name).slice(0,30),t:o.t,from:a,to:b,note:String(o.note||'').slice(0,80),orig:String(o.quote||'').slice(0,140),src:'e-mail lu par Claude'}});
           added+=addFound(f);for(const m of part)INB.seen.push(m.id)}}}
-    saveInbox();render();
-    st.textContent=`Mails vérifiés à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`+(added?` · ${added} nouvelle(s) demande(s)`:'');
+    saveInbox();const amN=applyAM(REQ,true);render();
+    st.textContent=(amN?`Arrêt(s) maladie reporté(s) sur le planning (${amN} jour(s)). `:'')+`Mails vérifiés à ${new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}`+(added?` · ${added} nouvelle(s) demande(s)`:'');
   }catch(e){const c=e&&e.code;
     st.textContent=c==='server_not_connected'?'Gmail n\'est pas connecté : ajoutez-le dans claude.ai, Paramètres, Connecteurs.':c==='needs_reauth'?'Reconnectez Gmail dans claude.ai, Paramètres, Connecteurs.':c==='approval_required'||c==='not_in_manifest'?'Autorisez la lecture de vos mails : cliquez sur « Vérifier mes mails ».':c==='selection_required'?'Choisissez votre compte Gmail dans la fenêtre proposée par Claude.':c==='server_unavailable'?'Gmail ne répond pas, réessayez dans un instant.':'Lecture des mails impossible pour le moment.'}
   mailBusy=false}
